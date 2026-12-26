@@ -88,3 +88,17 @@ GAS 的 Google Sheets 資料及舊版瀏覽器佇列保留原處。若正式收�
 `correct_server` 由 Supabase 驗證，`extra_json.isTargetWord` 記錄學生端
 將原始輸入正規化後是否等於該題目標生詞，可區分目標生詞正答和備選正答。
 歷史事件仍保留原樣。
+
+## 雲端測試模式
+
+獨立 Streamlit 入口為 `sandbox_app.py`，分支為 `codex/cloud-sandbox`，沿用根目錄 requirements.txt。
+只在獨立測試 App 的 Secrets 設定 [demo] 下的 teacher、teacher_password、
+student、student_password、publishable 及 capability。最後一項為測試區專用的隨機值，
+其 SHA-256 摘要由管理者在新建測試區時寫入 vocab_demo.workspace。
+不可使用正式管理憑證。只使用合成教材，測試區所有登入者共用一堂課和一名學生。
+教師重設僅影響臺灣當日測試練習。既有練習保留開始時的教材版本。
+
+本機測試執行 `python -m unittest discover -s tests -p test_demo.py`、
+`node --test tests/demo.test.mjs`，並在已設定測試 Secrets 的環境執行
+`node tests/demo_browser.mjs`。加上 --cloud 會連線至測試資料區、寫入合成練習並重設，
+只在該日尚未有練習且無人使用時執行。部署後另需從實際網址核對登入及跨裝置同步。
